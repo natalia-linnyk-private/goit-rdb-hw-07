@@ -1,0 +1,31 @@
+-- 1
+select id,
+	   date,
+	   YEAR(date) as date_year,
+       MONTH(date) as date_month,
+       DAY(date) as date_day
+from homework3.orders;
+
+-- 2
+select id,
+	   date,
+       date + interval 1 day as date_plus_1day
+from homework3.orders;
+
+-- 3
+select id,
+	   date,
+       UNIX_TIMESTAMP(date) as date_as_timestamp
+from homework3.orders;
+
+-- 4
+select count(*) as order_count_beetween_dates
+from homework3.orders
+where date >= '1996-07-10 00:00:00' and date <='1996-10-08 00:00:00';
+
+-- 5
+select 
+    id,
+    date,
+    JSON_OBJECT('id', id, 'date', date) as json_object
+from homework3.orders;
